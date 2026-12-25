@@ -106,3 +106,7 @@ Nenhum item PENDENTE/PARCIAL pode ser promovido por inferência. Mudanças no HV
 
 
 | T-QA-AGC-001 | REL-002 / DSP-008 | GitHub Actions Rust CI no PR #5 | rust job e static-lab job success; format, clippy, workspace tests, self-tests e static helix-lab build/upload | CI/SW | run 51778572426, commit dd78e995f1ef837518bc04153390d51a04a59857 | PASS |
+
+
+| T-DSP-013 | DSP-007/008 | ruído estacionário real acima do piso, fala fraca + ruído e pumping | teste auditivo/medição em corpus de rádio real | HW | PENDENTE |
+| T-XLX-012 | XLX-006/008 / DSP-008 | confirmar quais adapters de protocolo entregam PCM e garantir native pass-through bit-idêntico | análise de adapter + teste A/B por caminho | ENV/HW | PENDENTE |
