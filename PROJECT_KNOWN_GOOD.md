@@ -43,8 +43,8 @@ A escala é contextual e deve vir acompanhada do número/teste que a sustenta.
 | XLX default safety | SW + ENV | Disabled/fail-closed | ÓTIMO |
 | Fala humana LibriSpeech | ENV | 20 arquivos, zero clipping | ÓTIMO como cobertura de teste |
 | Patent governance | DOC + CI | PATENT_GUARDRAILS + register + automatic gate | ÓTIMO como controle de processo |
-| AGC synthetic convergence | SW | baixo nível → ~4,0; alto → ~0,26 | BOM/ÓTIMO para propriedade testada |
-| AGC silence state | SW | 500 frames de silêncio sem drift | ÓTIMO |
+| AGC synthetic convergence | SW | baixo nível → ~6,25 (input RMS 0,02); alto → ~0,26 | BOM/ÓTIMO para propriedade testada |
+| AGC silence state | SW | 500 frames de silêncio sem drift; piso abaixo de 0,0005 não é amplificado | ÓTIMO |
 | SoftLimiter abaixo do knee | SW | exatamente 1:1 até 0,82 | ÓTIMO |
 | SoftLimiter peak behavior | SW | monotônico, sinal preservado, bounded | BOM; THD/escuta ainda pendentes |
 | Parser mutation robustness | SW | ~33k XLX + 20k HVC sem panic | BOM; coverage-guided fuzzing pendente |
@@ -94,3 +94,8 @@ Ao iniciar trabalho novo, leia este arquivo junto com PROJECT_RELEASE_STATUS.md 
 HVC v0 permanece conhecido-bom apenas como benchmark técnico. Ele não é known-good para FTO comercial. O review docs/patent-reviews/hvc-v0.md está UNCERTAIN e bloqueia sua promoção a produção.
 
 Nenhuma otimização futura pode quebrar PATENT_GUARDRAILS.md.
+
+
+## AGC fala fraca — candidato SW/ENV (2026-12-25)
+
+O AdaptiveGain foi ajustado para ganho máximo 8,0x (+18,06 dB) e piso 0,0005 (-66,02 dBFS), mantendo o pipeline escalar existente, o estado por stream e o SoftLimiter. Testes SW e HXP1 ENV passaram (T-DSP-010 a T-DSP-012, T-XLX-011). Isso não é aprovação HW/PROD; AdaptiveGain continua com FTO técnico UNCERTAIN.
