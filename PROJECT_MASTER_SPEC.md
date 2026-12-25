@@ -115,6 +115,9 @@ Avaliar e, quando aprovado por testes, adicionar:
 ### DSP-007 — Qualidade
 Uma alteração DSP não pode ser declarada melhor apenas por ser mais alta. Deve considerar nível, distorção, inteligibilidade, ruído, fadiga e latência.
 
+### DSP-008 — AGC para fala fraca
+O perfil inicial de fala fraca do AdaptiveGain deve manter estado por stream, com alvo RMS 0,125, ganho máximo 8,0x (+18,06 dB), ganho mínimo 0,25x e piso de silêncio 0,0005 (-66,02 dBFS). O ganho deve subir gradualmente, reduzir nível excessivo mais rapidamente e permanecer limitado pelo SoftLimiter. Frames abaixo do piso não podem aumentar o ganho acumulado. Esses valores são um ponto de partida SW/ENV, não autorização de produção; ruído de fundo e inteligibilidade exigem validação com áudio real.
+
 ## 6. Desempenho
 
 ### PERF-001 — Métricas obrigatórias
