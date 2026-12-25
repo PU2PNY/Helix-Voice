@@ -386,6 +386,63 @@ mod tests {
     }
 
     #[test]
+    fn bridge_boosts_quiet_speech_independently_per_stream() {
+        let mut state = BridgeState::default();
+
+        // Stream 7 is quiet speech (~-40 dBFS): after convergence it should
+        // receive the bounded +18 dB maximum gain.
+        for index in 0..120 {
+            let input = [328_i16; 160];
+            let flags = PCM_BRIDGE_FLAG_APPLY_DSP
+                | if index == 0 {
+                    PCM_BRIDGE_FLAG_RESET_STREAM
+                } else {
+                    0
+                };
+            let mut frame = PcmBridgeFrame::new(flags, 7, 8_000, index * 160, &input)
+                .expect("quiet speech frame");
+            state.process(&mut frame).expect("quiet speech process");
+            if index == 119 {
+                let mean_square = frame
+                    .samples()
+                    .iter()
+                    .map(|sample| f64::from(*sample).powi(2))
+                    .sum::<f64>()
+                    / frame.samples().len() as f64;
+                let output_rms = mean_square.sqrt();
+                assert!(output_rms > 2_500.0, "output_rms={output_rms}");
+                assert!(frame.samples().iter().all(|sample| sample.abs() < 32_000));
+            }
+        }
+
+        // A separate normal-level stream must not inherit stream 7's gain.
+        let normal_input = [4_096_i16; 160];
+        let mut normal = PcmBridgeFrame::new(
+            PCM_BRIDGE_FLAG_APPLY_DSP | PCM_BRIDGE_FLAG_RESET_STREAM,
+            8,
+            8_000,
+            0,
+            &normal_input,
+        )
+        .expect("normal stream frame");
+        state.process(&mut normal).expect("normal stream process");
+        assert_eq!(normal.samples(), normal_input);
+
+        // Digital floor below the AGC threshold is not amplified.
+        let floor_input = [10_i16; 160];
+        let mut floor = PcmBridgeFrame::new(
+            PCM_BRIDGE_FLAG_APPLY_DSP | PCM_BRIDGE_FLAG_RESET_STREAM,
+            9,
+            8_000,
+            0,
+            &floor_input,
+        )
+        .expect("floor stream frame");
+        state.process(&mut floor).expect("floor stream process");
+        assert_eq!(floor.samples(), floor_input);
+    }
+
+    #[test]
     fn stale_stream_state_is_evicted_without_unbounded_growth() {
         let input = [1000_i16; 160];
         let mut state = BridgeState::default();
