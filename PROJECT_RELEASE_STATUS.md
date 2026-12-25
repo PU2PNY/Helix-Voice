@@ -227,3 +227,8 @@ Fonte canônica do adapter e evidências: https://github.com/PU2PNY/XLX-Modern-I
 - Pendências: HW/A-B em rádios reais; corpus de fala real legalmente utilizável; ruído de fundo, pumping/breathing, THD, CPU/RSS e latência; revisão FTO do AdaptiveGain continua UNCERTAIN.
 - O XOMBE de produção foi observado com ambed-xombe-v13-noise-gate-20261130, threshold -50 dBFS e atenuação de até 15 dB. Isso pode reduzir fala fraca antes do ponto PCM; não foi alterado nesta tarefa.
 - Status: SW PASS / ENV PASS / HW PENDENTE / PROD NÃO APLICADO / FTO UNCERTAIN.
+
+
+### CI do PR #5 — 2026-12-25
+
+GitHub Actions Rust CI run 51778572426, commit dd78e995f1ef837518bc04153390d51a04a59857: conclusion success. Jobs rust e static-lab concluídos; format, clippy, workspace tests, Helix lab/daemon self-tests, build estático e upload concluídos com sucesso. Isso reforça SW/CI, mas não substitui HW/A-B nem altera o bloqueio FTO/produção.
