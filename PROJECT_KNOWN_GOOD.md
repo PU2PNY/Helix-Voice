@@ -99,3 +99,8 @@ Nenhuma otimização futura pode quebrar PATENT_GUARDRAILS.md.
 ## AGC fala fraca — candidato SW/ENV (2026-12-25)
 
 O AdaptiveGain foi ajustado para ganho máximo 8,0x (+18,06 dB) e piso 0,0005 (-66,02 dBFS), mantendo o pipeline escalar existente, o estado por stream e o SoftLimiter. Testes SW e HXP1 ENV passaram (T-DSP-010 a T-DSP-012, T-XLX-011). Isso não é aprovação HW/PROD; AdaptiveGain continua com FTO técnico UNCERTAIN.
+
+
+## AGC fala fraca — candidato SW/ENV (2026-12-25)
+
+O AdaptiveGain foi ajustado para ganho máximo 8,0x (+18,06 dB) e piso 0,0005 (-66,02 dBFS), mantendo o pipeline escalar existente, o estado por stream e o SoftLimiter. Testes SW e HXP1 ENV passaram (T-DSP-010 a T-DSP-012, T-XLX-011). Isso não é aprovação HW/PROD; AdaptiveGain continua com FTO técnico UNCERTAIN.
