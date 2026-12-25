@@ -21,7 +21,7 @@ Status: PASS / FAIL / PARCIAL / PENDENTE.
 | T-DSP-001 | DSP-004 | limiter não ultrapassa full scale | success | SW | 7cd5a9b | PASS |
 | T-DSP-002 | DSP-003 | silêncio não provoca runaway do AGC | success | SW | 7cd5a9b | PASS |
 | T-DSP-003 | DSP-001/003/004 | cadeia produz saída finita/bounded | success | SW | 7cd5a9b | PASS |
-| T-DSP-004 | DSP-003 | AGC converge em fala sintética baixa/alta | gain converge ~4,0 e ~0,26 | SW | d22e841 | PASS |
+| T-DSP-004 | DSP-003 | AGC converge em fala sintética baixa/alta | ganho converge ~6,25 e ~0,26 após ajuste de limite | SW | feat/agc-weak-speech-20261225 | PASS |
 | T-DSP-005A | DSP-003 | silêncio após ganho acumulado | 500 frames sem drift/runaway | SW | d22e841 | PASS |
 | T-DSP-007A | DSP-004/007 | limiter abaixo do knee | saída exatamente 1:1 | SW | d22e841 | PASS |
 | T-DSP-007B | DSP-004/007 | limiter acima do knee | monotônico, preserva sinal, <= full scale | SW | d22e841 | PASS |
@@ -91,3 +91,15 @@ Nenhum item PENDENTE/PARCIAL pode ser promovido por inferência. Mudanças no HV
 | T-XLX-009 | PERF-001 | latência HXP1 request/reply, 2.000 frames | p50 0,085 ms; p95 0,319 ms; p99 0,817 ms; p99,9 1,750 ms; max 3,653 ms; 0 >5 ms | ENV | PASS |
 
 | T-XLX-010 | XLX-005/007/008 / PERF-001 | Repetibilidade do adapter externo em `process` multi-stream | Installer ENV: todos os runs entregam 40/40 frames por stream e 0 falhas de codec; respostas Helix antes de fallback variam (4/5, 35/34, 2/28, 18/14). Continuidade PASS; confiabilidade sob contenção PARCIAL; causa raiz ainda não provada | ENV | PARCIAL |
+
+
+## AGC para fala fraca — 2026-12-25
+
+| ID | Requisito | Teste/evidência | Observado | Evidência | Commit/branch | Estado |
+|---|---|---|---|---|---|---|
+| T-DSP-010 | DSP-008 | entrada RMS 0,01 por 120 frames | ganho limitado em 8,0x (+18,06 dB); saída RMS ≥0,079; pico <0,1 | SW | feat/agc-weak-speech-20261225 | PASS |
+| T-DSP-011 | DSP-008 / DSP-004 | voz sintética modulada 145 Hz com harmônicos, nível fraco | RMS final >0,025; pico <0,8; ganho ≤8x | SW | feat/agc-weak-speech-20261225 | PASS |
+| T-DSP-012 | DSP-003/008 | piso 0,0004 e silêncio digital | piso não amplificado; estado não deriva em 500 frames silenciosos | SW | feat/agc-weak-speech-20261225 | PASS |
+| T-XLX-011 | XLX-006/007/008 / DSP-008 | HXP1 Unix stream real; stream fraco, normal e piso independentes | fala fraca RMS 1.578,8 PCM; stream normal delta 0; piso delta 0 | ENV/WartyWallaby | feat/agc-weak-speech-20261225 | PASS |
+
+**Limite:** os vetores SW são sintéticos; HXP1 ENV comprova o caminho de processamento IPC, mas não comprova qualidade acústica em rádio real. HW/A-B, ruído real, pumping/breathing, THD e latência permanecem PENDENTES. O review FTO do AdaptiveGain permanece UNCERTAIN e bloqueia produção.
