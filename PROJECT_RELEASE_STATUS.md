@@ -232,3 +232,8 @@ Fonte canônica do adapter e evidências: https://github.com/PU2PNY/XLX-Modern-I
 ### CI do PR #5 — 2026-12-25
 
 GitHub Actions Rust CI run 51778572426, commit dd78e995f1ef837518bc04153390d51a04a59857: conclusion success. Jobs rust e static-lab concluídos; format, clippy, workspace tests, Helix lab/daemon self-tests, build estático e upload concluídos com sucesso. Isso reforça SW/CI, mas não substitui HW/A-B nem altera o bloqueio FTO/produção.
+
+
+### Limites funcionais do AGC candidate
+
+O detector atual mede RMS por frame; ele não classifica fala versus ruído estacionário acima de -66,02 dBFS, então ruído acima desse piso também pode ser amplificado. O AGC só atua em caminhos com decode para PCM via adapter externo; DMR→DMR, YSF→YSF ou D-STAR→D-STAR em pass-through nativo não são alterados por este recurso. Criar gates de teste de ruído real e confirmar escopo de cada adapter antes de qualquer promoção.
