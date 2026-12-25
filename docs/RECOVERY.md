@@ -56,3 +56,8 @@ Rollback só é considerado testado quando executado em ENV/HW apropriado. A exi
 
 ## Local PCM bridge
 The Helix daemon may be stopped or its Unix socket removed without requiring an XLXD restart. External clients must fall back to their original PCM on any bridge failure. Before enabling a client in `process`, prove in ENV that missing Helix does not interrupt legacy audio and that returning the client to `off` restores the known-good baseline.
+
+
+## AGC weak-speech candidate
+
+Esta mudança permanece na branch feat/agc-weak-speech-20261225; nenhum binário ou configuração de produção foi alterado. Rollback de desenvolvimento: fechar/reverter o PR ou retornar a main@5b75f07bd73c935dc78d12c45b7be9b136138020. Não há rollback de produção necessário porque o candidato não foi implantado.
