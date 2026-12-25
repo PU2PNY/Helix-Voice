@@ -300,3 +300,12 @@ Esse baseline é o ponto obrigatório de comparação para regressões futuras.
 - Runs observados mantiveram 40/40 frames por stream e zero falha de codec, mas acionaram fallback sticky após quantidades variáveis de respostas Helix: 4/5, 35/34, 2/28 e 18/14.
 - Não aumentar a deadline para esconder a variabilidade; scheduling/contenção é hipótese, não causa raiz estabelecida.
 - Nenhuma promoção de áudio PROD foi feita. Soak de 24 h, rollback completo, HW/áudio e gates IP continuam obrigatórios.
+
+
+## 2026-12-25 — AGC para fala fraca (candidato SW/ENV)
+
+- Aumentado o teto do ganho adaptativo de 4x para 8x (+18,06 dB).
+- Reduzido o piso de silêncio de 0,003 para 0,0005 (-66,02 dBFS), permitindo tratar voz fraca sem amplificar o piso digital abaixo do limite.
+- Mantidos estado independente por stream, suavização existente e SoftLimiter.
+- Adicionados testes para fala fraca, voz sintética modulada, piso, isolamento de streams e processamento HXP1 real.
+- SW e ENV PASS; HW/áudio real PENDENTE. FTO do AdaptiveGain permanece UNCERTAIN; sem deploy em produção.
