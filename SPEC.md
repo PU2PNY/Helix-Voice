@@ -83,3 +83,16 @@ An experimental HVC v0 bitstream is now defined in `HVC_SPEC.md` and implemented
 Canonical synthetic vectors live in `HVC_TEST_VECTORS.md`.
 
 No interoperability claim should be made until a second independent implementation consumes the published specification/vectors successfully. No quality claim should be made until objective and level-matched listening evidence exists.
+
+
+## 8. Weak-speech AGC operating point (2026-12-25)
+
+Initial candidate values for the existing scalar per-stream AGC:
+- target RMS: 0.125;
+- minimum gain: 0.25x;
+- maximum gain: 8.0x (+18.06 dB);
+- silence/floor threshold: 0.0005 (-66.02 dBFS);
+- existing fixed smoothing constants retained;
+- SoftLimiter remains after AGC.
+
+Frames below the floor do not change accumulated gain. This profile is a SW/ENV candidate only. It must not be enabled in production until real radio speech, noise-floor behavior, pumping/breathing, clipping, latency and level-matched listening tests pass. The AdaptiveGain patent/FTO status remains UNCERTAIN.
