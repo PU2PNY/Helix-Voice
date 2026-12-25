@@ -65,3 +65,8 @@ Para feature com relevância funcional:
 ## Atualização 2026-12-25 — AdaptiveGain
 
 O operating point do AdaptiveGain foi ajustado para max_gain=8.0 e silence_rms=0.0005, mantendo a topologia escalar documentada em docs/patent-reviews/dsp-level-control.md. O status continua UNCERTAIN e produção continua BLOQUEADA. SW/ENV PASS não altera o status FTO.
+
+
+## Atualização 2026-12-25 — AdaptiveGain
+
+O operating point do AdaptiveGain foi ajustado para max_gain=8.0 e silence_rms=0.0005, mantendo a topologia escalar documentada em docs/patent-reviews/dsp-level-control.md. O status continua UNCERTAIN e produção continua BLOQUEADA. SW/ENV PASS não altera o status FTO.
