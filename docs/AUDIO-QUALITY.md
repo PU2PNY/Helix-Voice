@@ -42,3 +42,8 @@ It must not boost silence or stationary background noise without bound. Gain mus
 ## Release rule
 
 A new DSP setting is not "better" because it is louder. Loudness, distortion, intelligibility and fatigue must be evaluated together.
+
+
+## Weak-speech AGC candidate (2026-12-25)
+
+The current Helix candidate uses a per-stream maximum gain of 8.0x (+18.06 dB), target RMS 0.125 and a floor threshold of 0.0005 (-66.02 dBFS). The existing fixed smoothing and SoftLimiter are retained. Digital floor below the threshold is not boosted. SW and HXP1 ENV tests pass; real radio/HW listening, noise-floor behavior, pumping, THD and latency remain pending. This is not enabled in XLX026 production.
