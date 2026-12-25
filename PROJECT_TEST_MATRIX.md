@@ -103,3 +103,6 @@ Nenhum item PENDENTE/PARCIAL pode ser promovido por inferência. Mudanças no HV
 | T-XLX-011 | XLX-006/007/008 / DSP-008 | HXP1 Unix stream real; stream fraco, normal e piso independentes | fala fraca RMS 1.578,8 PCM; stream normal delta 0; piso delta 0 | ENV/WartyWallaby | feat/agc-weak-speech-20261225 | PASS |
 
 **Limite:** os vetores SW são sintéticos; HXP1 ENV comprova o caminho de processamento IPC, mas não comprova qualidade acústica em rádio real. HW/A-B, ruído real, pumping/breathing, THD e latência permanecem PENDENTES. O review FTO do AdaptiveGain permanece UNCERTAIN e bloqueia produção.
+
+
+| T-QA-AGC-001 | REL-002 / DSP-008 | GitHub Actions Rust CI no PR #5 | rust job e static-lab job success; format, clippy, workspace tests, self-tests e static helix-lab build/upload | CI/SW | run 51778572426, commit dd78e995f1ef837518bc04153390d51a04a59857 | PASS |
