@@ -98,3 +98,13 @@ Propriedades atuais:
 **UNCERTAIN**, porém com arquitetura deliberadamente simples e sem as topologias específicas identificadas na busca preliminar.
 
 Não adicionar look-ahead, multibanda, adaptação inteligente de constantes ou histórico complexo sem novo patent review.
+
+
+## 8. Ajuste de parâmetros de fala fraca — 2026-12-25
+
+O código manteve a mesma topologia escalar já descrita neste review; não foram adicionados look-ahead, multibanda, identificação de locutor, envelope histórico ou adaptação de attack/release. Apenas o operating point mudou:
+- max_gain: 4.0 → 8.0;
+- silence_rms: 0.003 → 0.0005;
+- target_rms 0.125, min_gain 0.25 e smoothing fixo preservados.
+
+Testes SW/HXP1 ENV foram adicionados. O status permanece UNCERTAIN: a mudança de parâmetros não constitui novo parecer FTO nem autorização de produção. A pesquisa oficial de claims/status por território e revisão jurídica continuam pendentes.
