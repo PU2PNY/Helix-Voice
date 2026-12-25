@@ -47,8 +47,9 @@ impl Default for AdaptiveGain {
         Self {
             target_rms: 0.125,
             min_gain: 0.25,
-            max_gain: 4.0,
-            silence_rms: 0.003,
+            max_gain: 8.0,
+            // Below -66 dBFS, treat the frame as floor/silence and freeze gain.
+            silence_rms: 0.0005,
             gain: 1.0,
             attack: 0.35,
             release: 0.08,
@@ -284,7 +285,7 @@ mod tests {
             low_agc.process(&mut low);
         }
         assert!(
-            (3.8..=4.0).contains(&low_agc.current_gain()),
+            (6.1..=6.3).contains(&low_agc.current_gain()),
             "gain={}",
             low_agc.current_gain()
         );
@@ -299,6 +300,73 @@ mod tests {
             "gain={}",
             high_agc.current_gain()
         );
+    }
+
+    #[test]
+    fn agc_boosts_quiet_speech_with_bounded_gain() {
+        let mut agc = AdaptiveGain::default();
+
+        for _ in 0..120 {
+            let mut quiet_speech = [0.01_f32; 160];
+            agc.process(&mut quiet_speech);
+        }
+
+        assert!(
+            (7.9..=8.0).contains(&agc.current_gain()),
+            "gain={}",
+            agc.current_gain()
+        );
+
+        let mut output = [0.01_f32; 160];
+        agc.process(&mut output);
+        let output_level = measure(&output);
+        assert!(output_level.rms >= 0.079, "rms={}", output_level.rms);
+        assert!(output_level.peak < 0.1, "peak={}", output_level.peak);
+    }
+
+    #[test]
+    fn agc_raises_modulated_weak_voice_without_clipping() {
+        let mut agc = AdaptiveGain::default();
+        let mut phase = 0.0_f32;
+        let mut final_level = Level {
+            rms: 0.0,
+            peak: 0.0,
+        };
+
+        for frame_index in 0..120 {
+            let syllable = 0.55
+                + 0.45
+                    * (2.0 * core::f32::consts::PI * frame_index as f32 / 18.0)
+                        .sin()
+                        .abs();
+            let mut voice = [0.0_f32; 160];
+            for sample in &mut voice {
+                let fundamental = phase.sin();
+                let harmonic_2 = (phase * 2.0).sin() * 0.24;
+                let harmonic_3 = (phase * 3.0).sin() * 0.10;
+                *sample = (fundamental + harmonic_2 + harmonic_3) * 0.006 * syllable;
+                phase += 2.0 * core::f32::consts::PI * 145.0 / 8_000.0;
+                if phase >= 2.0 * core::f32::consts::PI {
+                    phase -= 2.0 * core::f32::consts::PI;
+                }
+            }
+            agc.process(&mut voice);
+            final_level = measure(&voice);
+        }
+
+        assert!(final_level.rms > 0.025, "rms={}", final_level.rms);
+        assert!(final_level.peak < 0.8, "peak={}", final_level.peak);
+        assert!(agc.current_gain() <= 8.0);
+    }
+
+    #[test]
+    fn agc_does_not_boost_signal_below_floor_threshold() {
+        let mut agc = AdaptiveGain::default();
+        let mut floor = [0.0004_f32; 160];
+        agc.process(&mut floor);
+
+        assert_eq!(agc.current_gain(), 1.0);
+        assert_eq!(floor, [0.0004_f32; 160]);
     }
 
     #[test]
