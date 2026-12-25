@@ -213,3 +213,17 @@ O adapter externo vive no repositório `PU2PNY/XLX-Modern-Installer` e foi mescl
 O limite total de 1..5 ms não deve ser ampliado para mascarar essa variabilidade. Scheduling/contenção permanece hipótese, não causa raiz provada. `shadow` e `process` continuam sujeitos a soak, rollback completo, áudio/HW e gates IP aplicáveis antes de qualquer promoção PROD.
 
 Fonte canônica do adapter e evidências: https://github.com/PU2PNY/XLX-Modern-Installer/tree/main/docs/evidence
+
+
+## AGC para fala fraca — candidato SW/ENV (2026-12-25)
+
+- Branch: feat/agc-weak-speech-20261225, derivada de main@5b75f07bd73c935dc78d12c45b7be9b136138020.
+- Ajuste no AdaptiveGain: ganho máximo 8,0x (+18,06 dB), piso de silêncio 0,0005 (-66,02 dBFS); alvo RMS 0,125 e ganho mínimo 0,25x preservados.
+- Estado AGC continua independente por stream; SoftLimiter continua no fim do pipeline.
+- SW: cargo fmt, clippy, workspace tests e release build PASS; helix-daemon self-test e health PASS.
+- SW: fala fraca RMS 0,01 converge para 8x; voz sintética modulada aumenta sem clipping; sinal abaixo do piso e silêncio não são amplificados.
+- ENV/WartyWallaby: HXP1 Unix socket end-to-end PASS; fala fraca RMS de saída 1.578,8 PCM; stream normal sem alteração; piso sem alteração.
+- O bridge mantém XLX desabilitado por padrão. Nenhuma mudança foi aplicada ao XLX026 PROD e nenhum serviço foi iniciado no servidor de produção.
+- Pendências: HW/A-B em rádios reais; corpus de fala real legalmente utilizável; ruído de fundo, pumping/breathing, THD, CPU/RSS e latência; revisão FTO do AdaptiveGain continua UNCERTAIN.
+- O XOMBE de produção foi observado com ambed-xombe-v13-noise-gate-20261130, threshold -50 dBFS e atenuação de até 15 dB. Isso pode reduzir fala fraca antes do ponto PCM; não foi alterado nesta tarefa.
+- Status: SW PASS / ENV PASS / HW PENDENTE / PROD NÃO APLICADO / FTO UNCERTAIN.
