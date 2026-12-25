@@ -60,3 +60,13 @@ Para feature com relevância funcional:
 4. XLXD/protocol adapter;
 5. AGC/limiter — review técnico já iniciado;
 6. demais componentes antes de qualquer release de produção.
+
+
+## Atualização 2026-12-25 — AdaptiveGain
+
+O operating point do AdaptiveGain foi ajustado para max_gain=8.0 e silence_rms=0.0005, mantendo a topologia escalar documentada em docs/patent-reviews/dsp-level-control.md. O status continua UNCERTAIN e produção continua BLOQUEADA. SW/ENV PASS não altera o status FTO.
+
+
+## Atualização 2026-12-25 — AdaptiveGain
+
+O operating point do AdaptiveGain foi ajustado para max_gain=8.0 e silence_rms=0.0005, mantendo a topologia escalar documentada em docs/patent-reviews/dsp-level-control.md. O status continua UNCERTAIN e produção continua BLOQUEADA. SW/ENV PASS não altera o status FTO.

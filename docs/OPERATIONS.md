@@ -50,3 +50,8 @@ Configuration format is not finalized. When introduced it must be versioned, val
 ## Rollback
 
 See `docs/RECOVERY.md`.
+
+
+## Weak-speech AGC
+
+O perfil de ganho 8x/piso -66 dBFS está disponível somente na branch de desenvolvimento Helix e passou SW/HXP1 ENV. Não habilitar em XLX026 PROD até A/B com rádios reais, métricas de ruído/THD/latência e revisão FTO. O daemon Helix instalado em produção não equivale a serviço ativo nem a integração de áudio habilitada.

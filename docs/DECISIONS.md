@@ -34,3 +34,10 @@ Falha/ausência do Helix não pode impedir funcionamento básico do PU2PNY-OS.
 **Estado:** pendente.
 
 O repositório é público, mas uma licença definitiva do código ainda não foi escolhida. A decisão deve ser deliberada antes de release pública de produção/contribuições externas.
+
+
+## ADR-008 — Aumentar margem do AGC para fala fraca sem alterar topologia (2026-12-25)
+
+A implementação existente tinha teto 4x e tratava RMS abaixo de 0,003 (~-50,5 dBFS) como silêncio. Isso limitava a correção de voz fraca. Foi escolhido um ajuste conservador dos parâmetros do mesmo AGC escalar por stream: máximo 8x (+18,06 dB), piso 0,0005 (-66,02 dBFS), alvo RMS 0,125; suavização fixa e SoftLimiter preservados. Não adicionar look-ahead, multibanda, identificação de locutor ou adaptação de attack/release.
+
+SW e HXP1 ENV passaram. O gate XOMBE ativo em produção pode atenuar fala fraca antes do PCM e permanece inalterado. O AGC não será integrado/ativado em PROD até A/B HW, medição de ruído, clipping, pumping, THD e latência, além da resolução do FTO técnico UNCERTAIN.
